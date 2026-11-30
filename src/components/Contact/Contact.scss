@@ -1,4 +1,4 @@
-@import "../../colors";
+@use "../../colors" as *;
 .section {
   &.section-contact {
     width: 1280px;

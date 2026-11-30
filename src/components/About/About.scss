@@ -1,4 +1,4 @@
-@import "../../colors";
+@use "../../colors" as *;
 
 .about {
   background-color: $color-gray-5;
@@ -11,24 +11,72 @@
 
     h4 {
       letter-spacing: 0.6px;
-      margin-bottom: 75px;
+      margin-bottom: 40px;
     }
 
-    p {
+    p,
+    li {
       line-height: 122%;
+    }
+
+    .lead {
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+
+    .points {
+      list-style: none;
+      display: flex;
+      flex-flow: column;
+      gap: 14px;
+
+      li {
+        position: relative;
+        padding-left: 22px;
+        font-family: $font-family-normal;
+        font-weight: 200;
+        font-size: 18px;
+
+        &::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0.55em;
+          width: 10px;
+          height: 2px;
+          background-color: $color-orange;
+        }
+      }
     }
   }
 }
 
 @media (max-width: $section-width) {
   .about {
-
     .wrapper {
       padding: vw(52) vw(50) vw(52) vw(100);
-  
+
       h4 {
         letter-spacing: vw(0.6);
-        margin-bottom: vw(75);
+        margin-bottom: vw(40);
+      }
+
+      .lead {
+        margin-bottom: vw(24);
+      }
+
+      .points {
+        gap: vw(14);
+
+        li {
+          padding-left: vw(22);
+          font-size: vw(18);
+
+          &::before {
+            width: vw(10);
+            height: vw(2);
+          }
+        }
       }
     }
   }

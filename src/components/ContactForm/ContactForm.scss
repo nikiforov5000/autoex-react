@@ -1,4 +1,4 @@
-@import "../../colors";
+@use "../../colors" as *;
 
 .contact-form {
   background-color: $color-gray-2;
@@ -87,3 +87,13 @@
   }
 }
   
+
+// Honeypot field: moved off-screen rather than display:none so bots still fill it.
+.contact-form .hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

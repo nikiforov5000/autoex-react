@@ -1,70 +1,92 @@
-# Getting Started with Create React App
+# autoex.kz
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Landing page for the Autoex production studio: React 19 + TypeScript + Vite,
+three languages (Russian, English, Kazakh) via `react-i18next`, SCSS styles, and
+one PHP endpoint for the contact form.
 
-## Available Scripts
+## Requirements
 
-In the project directory, you can run:
+- Node.js 20.19 or newer (the project is developed on Node 24)
+- npm (the only lockfile is `package-lock.json`)
 
-### `npm start`
+## Scripts
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Command           | What it does                                              |
+| ----------------- | --------------------------------------------------------- |
+| `npm start`       | Dev server on <http://localhost:3000> with hot reload      |
+| `npm run build`   | Type-checks, then builds for production into `build/`     |
+| `npm run typecheck` | `tsc --noEmit` only                                     |
+| `npm run preview` | Serves `build/` locally to check the production bundle    |
+| `npm test`        | Runs the Vitest suite once                                |
+| `npm run test:watch` | Vitest in watch mode                                   |
+| `npm run lint`    | ESLint over the whole project                             |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The contact form posts to `/api/sendmail.php`. The dev server has no PHP, so in
+development the form reports a connection error. Test the form on the deployed
+site or any PHP-enabled host.
 
-### `npm test`
+## Project layout
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+index.html                 Vite entry page (meta tags, favicon, manifest)
+public/                    Copied verbatim into build/
+  api/sendmail.php         Contact form mail endpoint (PHP)
+  images/                  Logos, arrows, service previews (WebP)
+src/
+  index.tsx, App.tsx       Bootstrap and i18n provider
+  Layout.tsx               Page sections in order
+  components/<Name>/       One folder per component: <Name>.tsx + <Name>.scss
+  data/services.ts         Service ids and their media (source of the ServiceId type)
+  config/i18n.config.ts    i18next setup, language list; i18next.d.ts types t() keys
+  locales/{ru,en,kk}/translation.json  All user-facing text, one file per language
+  _colors.scss, _layout.scss   Shared variables, vw() helper, global layout
+```
 
-### `npm run build`
+Styles are compiled by Vite from the `.scss` files. Do not commit compiled CSS.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Languages
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Russian is the reference locale. English (`en`) and Kazakh (`kk`, shown as KZ)
+must contain exactly the same keys: the TypeScript `satisfies` check in
+`i18n.config.ts` and `src/locales/locales.test.ts` both fail when a key is
+missing or an interpolation placeholder differs.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The language is detected from the visitor's saved choice (`localStorage`, key
+`autoex-lang`), then from the browser language, and falls back to Russian. The
+RU / EN / KZ switch in the navbar changes the page, `<html lang>`, the title
+and the meta description.
 
-### `npm run eject`
+Translation keys are typed: `t("banner.title")` compiles, a misspelled key does
+not. Adding text means adding it to all three `translation.json` files first.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Contact form endpoint
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+`public/api/sendmail.php` validates every field, rejects header injection,
+drops honeypot submissions, and replies with plain text:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+| HTTP | Body      | Meaning                                 |
+| ---- | --------- | --------------------------------------- |
+| 200  | `success` | Mail sent                               |
+| 422  | `invalid` | A field is missing or malformed         |
+| 500  | `error`   | `mail()` failed on the server           |
+| 405  | `error`   | Method other than POST                  |
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The recipient and sender addresses are set at the top of the file. To override
+them without touching git, create `public/api/config.php` (ignored by git):
 
-## Learn More
+```php
+<?php
+return [
+    "to"   => "someone@example.com",
+    "from" => "info@autoex.kz",
+];
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Deployment (Plesk)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. `npm ci && npm run build`
+2. Upload the contents of `build/` to the domain's document root in Plesk
+   (usually `httpdocs/`), replacing the previous files.
+3. PHP must be enabled for the domain so `/api/sendmail.php` executes.
+   `build/api/sendmail.php` is copied from `public/api/` automatically.
+4. Open the site and send a test message through the form.

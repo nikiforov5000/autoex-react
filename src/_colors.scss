@@ -1,3 +1,5 @@
+@use "sass:math";
+
 $color-green: rgba(15, 128, 124, 0.9);
 $color-violet: rgba(58, 25, 56, 0.9);
 
@@ -20,5 +22,5 @@ $font-family-normal: "Inter", sans-serif;
 // }
 
 @function vw($px) {
-  @return (($px / 1280) * 100) * 1vw; // vw(Convert ) to vw
+  @return math.div($px, 1280) * 100 * 1vw; // px at 1280 design width -> vw
 }

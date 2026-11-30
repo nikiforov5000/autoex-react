@@ -1,4 +1,5 @@
-@import "colors";
+@use "sass:math";
+@use "colors" as *;
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap");
 
@@ -112,9 +113,6 @@ body {
     flex-flow: row wrap;
     z-index: 1;
 
-    @for $i from 0 through 10 {
-      $value: $i * 10;
-    }
     .wrapper {
       display: flex;
 
@@ -138,7 +136,7 @@ body {
         }
 
         @for $i from 0 through 12 {
-          $w: $i/12;
+          $w: math.div($i, 12);
 
           &.col-#{$i} {
             flex: 0 1 #{$w * 100%};

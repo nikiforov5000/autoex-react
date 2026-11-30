@@ -1,4 +1,4 @@
-@import "../../colors";
+@use "../../colors" as *;
 
 .carousel-controls-container {
   max-width: 100%;
@@ -15,11 +15,15 @@
 
     .indicator {
       cursor: pointer;
+      background: none;
+      border: none;
+      font: inherit;
       margin-right: 10px;
       width: 100%;
       padding: 12px 0;
 
       .line {
+        display: block;
         border-top: 3px solid $color-gray-2;
       }
 

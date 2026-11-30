@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "title": "Autoex | Video and audio production",
+    "description": "Autoex is a production studio founded in 2010: 2D/3D graphics, corporate films and audio commercials, and video adaptation for the markets of Kazakhstan and the CIS."
+  },
+  "language": {
+    "label": "Language"
+  },
+  "about": {
+    "title": "AUTOEX Production Studio",
+    "lead": "Advertising content that grabs attention and delivers results.",
+    "points": {
+      "experience": "Since 2010 we have helped brands stand out, adapting video and audio to any brief.",
+      "clients": "Long-term partner of major agencies: MacCann Kazakhstan, SEED, MegaMedia.",
+      "deadlines": "We deliver even on tight deadlines."
+    }
+  },
+  "banner": {
+    "title": "Autoex",
+    "subline1": "Production Studio",
+    "subline2": "since 2010"
+  },
+  "contact": {
+    "title": "Contact us",
+    "phone": "Phone:",
+    "phoneNumber": "+7 747 495 9462",
+    "email": "info@autoex.kz",
+    "text": "Let's create advertising people remember!"
+  },
+  "footer": {
+    "legal": "All rights reserved."
+  },
+  "navbar": {
+    "email": "info@autoex.kz"
+  },
+  "contact-form": {
+    "placeholder": {
+      "name": "Your name",
+      "email": "Your email",
+      "phone": "Your phone",
+      "message": "Your message"
+    },
+    "send-status": {
+      "sending": "Sending...",
+      "success": "Message sent!",
+      "error": "Failed to send the message.",
+      "invalid": "Please check the fields and try again.",
+      "fail": "Connection error."
+    },
+    "send-button": "Send"
+  },
+  "services": {
+    "graphics": {
+      "title": "2D and 3D graphics production",
+      "description": "We create promo videos, advertising and corporate materials, and animation for brands and products. Our experience lets us work fast and to a high standard, take on unconventional tasks and deliver projects of any complexity on tight deadlines."
+    },
+    "localization": {
+      "title": "Video adaptation",
+      "description": "We adapt videos of any complexity: editing, subtitling, product changes for target markets, adding graphics and removing elements. We adapt commercials for Kazakhstan, Kyrgyzstan, Uzbekistan, Azerbaijan, Georgia and Mongolia."
+    },
+    "socials": {
+      "title": "Video adaptation for social media",
+      "description": "We produce versions of video content for Instagram, TikTok and other platforms to their technical requirements: reframing, editing, and adapting titles and graphics."
+    },
+    "corporate": {
+      "title": "Corporate films and video production",
+      "description": "We produce turnkey corporate films and videos: filming, editing, infographics, 2D/3D graphics and voice-over."
+    },
+    "pharma": {
+      "title": "Pharmaceutical commercial adaptation",
+      "description": "Adapting medical commercials has its own nuances. For a commercial to be approved by the National Center for Expertise of Medicines (NCEM), the process can take several months and several rounds of revisions. To save budget, we first record a draft voice-over (by a non-professional voice artist) and the final one only after the commercial is approved."
+    },
+    "audio": {
+      "title": "Audio commercial production",
+      "description": "We offer a wide choice of voice artists in different languages: Russian, Kazakh, Azerbaijani, Uzbek, Mongolian and Georgian. We also have children's voices and singers for commercials with vocals. We compose original music or license tracks from stock libraries."
+    }
+  },
+  "carousel": {
+    "prev": "Previous image",
+    "next": "Next image",
+    "slide": "{{title}}: image {{n}} of {{total}}"
+  }
+}

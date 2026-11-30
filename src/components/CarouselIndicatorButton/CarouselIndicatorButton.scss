@@ -1,9 +1,10 @@
-@import "../../colors";
+@use "../../colors" as *;
 
-button {
+.carousel-button {
   cursor: pointer;
   background-color: transparent;
   border: none;
+  padding: 0;
   height: 19px;
   margin-left: 30px;
   img {
@@ -13,7 +14,7 @@ button {
 }
 
 @media (max-width: $section-width) {
-  button {
+  .carousel-button {
     height: vw(19);
     margin-left: vw(30);
   }

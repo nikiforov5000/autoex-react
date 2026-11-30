@@ -6,7 +6,6 @@ import Services from "./components/Services/Services";
 import Brands from "./components/Brands/Brands";
 import Contact from "./components/Contact/Contact";
 import Footer from "./components/Footer/Footer";
-import Demo from "./components/Demo/Demo";
 
 const Layout = () => {
   return (
@@ -16,7 +15,6 @@ const Layout = () => {
       <Stats />
       <Services />
       <Brands />
-      <Demo />
       <Contact />
       <Footer />
     </div>

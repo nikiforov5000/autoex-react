@@ -19,7 +19,9 @@
     "title": "Autoex",
     "subline1": "Production Studio",
     "subline2": "since 2010",
-    "cta": "Обсудить проект"
+    "cta": "Обсудить проект",
+    "play": "Смотреть шоурил",
+    "collapse": "Свернуть"
   },
   "stats": {
     "label": "Autoex в цифрах",

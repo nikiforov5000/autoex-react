@@ -1,13 +1,19 @@
 @use "../../colors" as *;
 
-@keyframes banner-drift {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.08);
-  }
-}
+// Collapsed: a 260px band of the darkened reel with the studio name at the
+// left and a large play button at the right. Expanded: the band grows to the
+// full 16:9 height of the reel, the darkening fades out, and the text and
+// button shrink into the bottom corners. Everything that moves is animated
+// through height, padding, margin and transform so the change is one motion.
+$banner-height: 260px;
+$banner-full-height: 720px; // 1280px * 9 / 16
+$banner-bottom: 26px; // centres the ~207px text block in the collapsed band
+$banner-bottom-expanded: 36px;
+$text-scale: 0.55;
+$play-size: 96px;
+$play-size-small: 56px;
+$play-block: 120px; // circle + gap + label
+$motion: 0.7s $ease;
 
 // Slow breathing of the call-to-action between white and the brand orange.
 @keyframes cta-pulse {
@@ -24,41 +30,63 @@
 
 .section.section-banner {
   margin-top: 96px;
-  height: 520px;
+  height: $banner-height;
   overflow: hidden;
   position: relative;
+  transition: height $motion;
 
-  .background-image {
-    position: absolute;
-    inset: 0;
-    background-image: url("/images/banner/bg-ball.jpg");
-    background-position: center;
-    background-size: cover;
-    animation: banner-drift 40s ease-in-out infinite alternate;
-    will-change: transform;
-  }
-
-  // Soft gradient so the headline stays legible and the section blends into the page.
+  // Darkening that runs from the text at the left to the reel at the right,
+  // plus a blend into the page at the bottom edge.
   &::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba($color-bg, 0.5) 0%,
-      rgba($color-bg, 0.78) 60%,
-      rgba($color-bg, 0.96) 100%
-    );
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba($color-bg, 0) 70%, rgba($color-bg, 0.9) 100%),
+      linear-gradient(
+        90deg,
+        rgba($color-bg, 0.94) 0%,
+        rgba($color-bg, 0.86) 30%,
+        rgba($color-bg, 0.55) 60%,
+        rgba($color-bg, 0.25) 100%
+      );
+    transition: opacity 0.6s $ease;
   }
 
   .wrapper {
     position: relative;
     z-index: 2;
     width: 100%;
+    height: 100%;
+    padding: 0 $section-padding $banner-bottom;
+    flex-flow: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    transition: padding $motion;
+
+    // Expanded state only: a light darkening along the bottom so the corner
+    // text and the collapse button keep their contrast on bright frames.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba($color-bg, 0) 50%, rgba($color-bg, 0.8) 100%);
+      opacity: 0;
+      transition: opacity 0.6s $ease;
+    }
+  }
+
+  .banner-text {
+    display: flex;
     flex-flow: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
+    align-items: flex-start;
+    gap: 8px;
+    transform-origin: left bottom;
+    transition: transform $motion;
 
     h1 {
       animation: rise 0.8s $ease both;
@@ -70,7 +98,7 @@
     }
 
     p {
-      margin-top: 8px;
+      margin-top: 4px;
       color: $color-orange;
       font-size: 14px;
       font-weight: 500;
@@ -80,7 +108,7 @@
     }
 
     .banner-cta {
-      margin-top: 28px;
+      margin-top: 16px;
       display: inline-flex;
       align-items: center;
       height: 48px;
@@ -110,27 +138,194 @@
       }
     }
   }
+
+  // Large round play button with its label, vertically centred in the band.
+  .banner-play {
+    flex: none;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: ($banner-height - $play-block) * 0.5 - $banner-bottom;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $color-text;
+    cursor: pointer;
+    animation: rise 0.8s 0.3s $ease both;
+    transition: margin $motion, gap $motion;
+
+    &:hover .banner-play-circle,
+    &:focus-visible .banner-play-circle {
+      border-color: $color-orange;
+      background-color: $color-orange;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  .banner-play-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $play-size;
+    height: $play-size;
+    border: 2px solid rgba($color-text, 0.7);
+    border-radius: 50%;
+    background-color: rgba($color-bg, 0.35);
+    backdrop-filter: blur(4px);
+    transition: width $motion, height $motion, border-color $transition,
+      background-color $transition;
+
+    svg {
+      width: 40px;
+      height: 40px;
+      transition: width $motion, height $motion;
+    }
+
+    .icon-collapse {
+      display: none;
+    }
+  }
+
+  .banner-play-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgba($color-text, 0.85);
+    transition: font-size $motion;
+  }
+
+  // --- Expanded: the reel at its full height, text and button in the corners.
+  &.expanded {
+    height: $banner-full-height;
+
+    &::after {
+      opacity: 0;
+    }
+
+    .wrapper {
+      padding-bottom: $banner-bottom-expanded;
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    .banner-text {
+      transform: scale($text-scale);
+    }
+
+    .banner-play {
+      margin-bottom: 0;
+      gap: 8px;
+    }
+
+    .banner-play-circle {
+      width: $play-size-small;
+      height: $play-size-small;
+      border-width: 1px;
+      background-color: rgba($color-bg, 0.5);
+
+      svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .icon-play {
+        display: none;
+      }
+
+      .icon-collapse {
+        display: block;
+      }
+    }
+
+    .banner-play-label {
+      font-size: 11px;
+    }
+
+    // Show the whole frame: no oversize, so nothing of the video is cropped.
+    // (YouTube's title bar only appears on hover, which the shield blocks.)
+    .video-background iframe {
+      width: 100cqw;
+      height: 100cqh;
+    }
+  }
 }
 
 @media (max-width: $section-width) {
   .section.section-banner {
     max-width: 100%;
     margin-top: vw(96);
-    height: vw(520);
+    height: vw(260);
 
     .wrapper {
-      gap: vw(12);
+      padding: 0 vw(100) vw(26);
+    }
+
+    .banner-text {
+      gap: vw(8);
 
       p {
-        margin-top: vw(8);
+        margin-top: vw(4);
         font-size: vw(14);
       }
 
       .banner-cta {
-        margin-top: vw(28);
+        margin-top: vw(16);
         height: vw(48);
         padding: 0 vw(30);
         font-size: vw(15);
+      }
+    }
+
+    .banner-play {
+      gap: vw(10);
+      margin-bottom: vw(44);
+    }
+
+    .banner-play-circle {
+      width: vw(96);
+      height: vw(96);
+
+      svg {
+        width: vw(40);
+        height: vw(40);
+      }
+    }
+
+    .banner-play-label {
+      font-size: vw(12);
+    }
+
+    &.expanded {
+      height: vw(720);
+
+      .wrapper {
+        padding-bottom: vw(36);
+      }
+
+      .banner-play {
+        margin-bottom: 0;
+      }
+
+      .banner-play-circle {
+        width: vw(56);
+        height: vw(56);
+
+        svg {
+          width: vw(22);
+          height: vw(22);
+        }
+      }
+
+      .banner-play-label {
+        font-size: vw(11);
       }
     }
   }
@@ -139,22 +334,71 @@
 @media (max-width: $mobile-width) {
   .section.section-banner {
     margin-top: 64px;
-    height: 400px;
+    height: 200px;
 
     .wrapper {
-      gap: 8px;
-      padding: 0 20px;
+      padding: 0 20px 16px;
+    }
+
+    .banner-text {
+      gap: 6px;
 
       p {
-        margin-top: 6px;
+        margin-top: 2px;
         font-size: 12px;
       }
 
       .banner-cta {
-        margin-top: 22px;
-        height: 46px;
-        padding: 0 26px;
-        font-size: 15px;
+        margin-top: 12px;
+        height: 42px;
+        padding: 0 20px;
+        font-size: 14px;
+      }
+    }
+
+    .banner-play {
+      gap: 6px;
+      margin-bottom: 42px; // (200 - 84) / 2 - 16
+
+      .banner-play-circle {
+        width: 64px;
+        height: 64px;
+
+        svg {
+          width: 28px;
+          height: 28px;
+        }
+      }
+
+      .banner-play-label {
+        font-size: 10px;
+        letter-spacing: 0.1em;
+      }
+    }
+
+    &.expanded {
+      height: calc(100vw * 9 / 16);
+
+      .wrapper {
+        padding-bottom: 14px;
+      }
+
+      .banner-text {
+        transform: scale(0.6);
+      }
+
+      .banner-play {
+        margin-bottom: 0;
+
+        .banner-play-circle {
+          width: 44px;
+          height: 44px;
+
+          svg {
+            width: 18px;
+            height: 18px;
+          }
+        }
       }
     }
   }

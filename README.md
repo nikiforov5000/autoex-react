@@ -36,7 +36,6 @@ public/                    Copied verbatim into build/
   api/sendmail.php         Contact form mail endpoint (PHP)
   images/
     logo/                  Site logo (navbar) and the 192/512 app icons
-    banner/                Banner background photo
     brands/                One transparent PNG per brand in the brand strip
     services/              Service previews (WebP)
     ui/                    Carousel arrows

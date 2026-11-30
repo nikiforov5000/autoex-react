@@ -1,56 +1,61 @@
 @use "../../colors" as *;
 
-.section {
-  &.section-navbar {
-    position: fixed;
-    height: 100px;
-    max-width: $section-width;
+.section.section-navbar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: $section-width;
+  height: 96px;
+  z-index: 10;
+  background-color: rgba($color-surface-2, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid $color-line;
+
+  .navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     width: 100%;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 2;
-    background-color: $color-gray-2;
-    backdrop-filter: blur(10px);
+    padding: 0 $section-padding;
 
-    .navbar-container {
-      display: flex;
-      flex-flow: row;
-      justify-content: space-between;
-      width: 100%;
-      padding-left: $section-padding;
-      padding-right: $section-padding;
+    .logo-container {
+      height: 40px;
 
-      .logo-container {
-        margin-top: 2px;
-        height: 44px;
-        box-shadow: 0 5px 5px rgba($color: #000000, $alpha: 0.2);
-
-        a {
-          display: block;
-          height: 100%;
-        }
-
-        .logo {
-          display: block;
-          height: 100%;
-          width: auto;
-        }
+      a {
+        display: block;
+        height: 100%;
       }
-      .navbar-list {
-        display: flex;
-        flex-direction: column;
-        align-items: end;
-        justify-content: center;
 
-        .navbar-item {
-          margin-right: 0;
-          // margin-bottom: 11px;
+      .logo {
+        display: block;
+        height: 100%;
+        width: auto;
+        opacity: 0.92;
+        transition: opacity $transition;
+      }
 
-          a {
-            text-decoration: none;
-            color: $color-gray-4;
-          }
+      a:hover .logo,
+      a:focus-visible .logo {
+        opacity: 1;
+      }
+    }
+
+    .navbar-list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+
+      .navbar-item a {
+        color: $color-text-muted;
+        font-size: 15px;
+
+        &:hover,
+        &:focus-visible {
+          color: $color-text;
         }
       }
     }
@@ -58,50 +63,39 @@
 }
 
 @media (max-width: $section-width) {
-  .section {
-    &.section-navbar {
-      height: vw(100);
-      backdrop-filter: blur(vw(10));
+  .section.section-navbar {
+    height: vw(96);
 
-      .navbar-container {
-        padding-left: vw(100);
-        padding-right: vw(100);
-        .logo-container {
-          margin-top: vw(2);
-          height: vw(44);
-          box-shadow: 0 vw(5) vw(5) rgba($color: #000000, $alpha: 0.2);
+    .navbar-container {
+      padding: 0 vw(100);
 
-          img {
-            max-height: 100%;
-          }
-        }
+      .logo-container {
+        height: vw(40);
+      }
+
+      .navbar-list .navbar-item a {
+        font-size: vw(15);
       }
     }
   }
 }
 
 @media (max-width: $mobile-width) {
-  .section {
-    &.section-navbar {
-      height: 64px;
-      max-width: 100%;
-      backdrop-filter: blur(10px);
+  .section.section-navbar {
+    height: 64px;
 
-      .navbar-container {
-        align-items: center;
-        padding-left: 20px;
-        padding-right: 20px;
+    .navbar-container {
+      padding: 0 20px;
 
-        .logo-container {
-          margin-top: 0;
-          height: 30px;
-          box-shadow: none;
-        }
+      .logo-container {
+        height: 28px;
+      }
 
-        .navbar-list {
-          .navbar-item a {
-            font-size: 14px;
-          }
+      .navbar-list {
+        gap: 2px;
+
+        .navbar-item a {
+          font-size: 13px;
         }
       }
     }

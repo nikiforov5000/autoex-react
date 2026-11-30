@@ -1,27 +1,51 @@
 @use "sass:math";
 
-$color-green: rgba(15, 128, 124, 0.9);
-$color-violet: rgba(58, 25, 56, 0.9);
+// ---------------------------------------------------------------------------
+// Design tokens
+// ---------------------------------------------------------------------------
 
+// Layout
 $section-width: 1280px;
-$mobile-width: 768px;
 $section-padding: 100px;
+$mobile-width: 768px;
 
-$color-page-background: #130d0c;
-$color-gray-1: #15161a;
-$color-gray-2: #2b3034;
+// Surfaces (dark, warm-neutral)
+$color-bg: #0e0f11; // page background
+$color-surface: #15171a; // services, footer
+$color-surface-2: #1d2024; // navbar, contact form
+$color-surface-light: #f4f2ee; // about block
+
+// Text
+$color-text: #f4f4f4;
+$color-text-muted: #9b9ea3;
+$color-text-dark: #15171a;
+$color-text-dark-muted: #55595e;
+
+// Lines and accent
+$color-line: rgba(255, 255, 255, 0.12);
+$color-line-strong: rgba(255, 255, 255, 0.28);
+$color-orange: #e7732e; // brand accent, the only colour besides neutrals
+$color-orange-hover: #f08a4b;
+
+// Legacy aliases still referenced in a few places
+$color-page-background: $color-bg;
+$color-gray-1: $color-surface;
+$color-gray-2: $color-surface-2;
 $color-gray-3: #4d5154;
-$color-gray-4: #888684;
-$color-gray-5: #d9d9d9;
-$color-white: #ffffff;
-$color-orange: #e7732e;
+$color-gray-4: $color-text-muted;
+$color-gray-5: $color-surface-light;
+$color-white: $color-text;
 
-$font-family-normal: "Inter", sans-serif;
+// Type
+$font-family-normal: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-// @function vw($px) {
-//   @return (100 / $section-width * $px) * 1vw;
-// }
+// Shape and motion
+$radius: 4px;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$transition: 0.25s $ease;
 
+/// Converts a px size from the 1280px design to vw so the layout scales
+/// proportionally between 768px and 1280px.
 @function vw($px) {
-  @return math.div($px, 1280) * 100 * 1vw; // px at 1280 design width -> vw
+  @return math.div($px, 1280) * 100 * 1vw;
 }

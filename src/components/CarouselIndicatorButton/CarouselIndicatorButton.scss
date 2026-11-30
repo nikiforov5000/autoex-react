@@ -2,31 +2,43 @@
 
 .carousel-button {
   cursor: pointer;
-  background-color: transparent;
+  background: none;
   border: none;
   padding: 0;
-  height: 19px;
-  margin-left: 30px;
+  height: 20px;
   display: flex;
   align-items: center;
+  opacity: 0.55;
+  transition: opacity $transition, transform $transition;
 
   img {
     display: block;
     height: 100%;
     width: auto;
   }
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
+
+  & + .carousel-button {
+    margin-left: -8px;
+  }
 }
 
 @media (max-width: $section-width) {
   .carousel-button {
-    height: vw(19);
-    margin-left: vw(30);
+    height: vw(20);
   }
 }
 
 @media (max-width: $mobile-width) {
   .carousel-button {
     height: 18px;
-    margin-left: 20px;
   }
 }

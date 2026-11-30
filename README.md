@@ -44,6 +44,10 @@ src/
 
 Styles are compiled by Vite from the `.scss` files. Do not commit compiled CSS.
 
+Design tokens live in `src/_colors.scss`: surfaces, text colours, the single
+orange accent, line colours, radius and the shared easing. Components use the
+tokens rather than raw colours.
+
 Layout breakpoints (`src/_colors.scss`): the design is 1280px wide. Between
 1280px and 768px every size scales with the viewport through the `vw()` helper.
 At 768px and below (`$mobile-width`) each component switches to a stacked

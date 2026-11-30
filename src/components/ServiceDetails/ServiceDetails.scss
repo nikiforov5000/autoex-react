@@ -1,36 +1,36 @@
 @use "../../colors" as *;
 
 .service-details {
-  margin-top: 82px;
+  margin-top: 56px;
   display: flex;
-  flex-direction: row;
   flex-flow: row;
   justify-content: space-between;
+  gap: 48px;
+  animation: fade-in 0.4s $ease both;
 
   .service-details-text {
     width: 490px;
 
     h4 {
-      letter-spacing: 0.7px;
-      margin-bottom: 55px;
+      margin-bottom: 20px;
     }
 
     p {
-      line-height: 123%;
+      color: rgba($color-text, 0.78);
     }
   }
 }
 
 @media (max-width: $section-width) {
   .service-details {
-    margin-top: vw(82);
-  
+    margin-top: vw(56);
+    gap: vw(48);
+
     .service-details-text {
       width: vw(490);
-  
+
       h4 {
-        letter-spacing: vw(0.7);
-        margin-bottom: vw(55);
+        margin-bottom: vw(20);
       }
     }
   }
@@ -39,7 +39,7 @@
 @media (max-width: $mobile-width) {
   .service-details {
     flex-flow: column;
-    margin-top: 24px;
+    margin-top: 28px;
     padding: 0 20px;
     gap: 24px;
 
@@ -47,8 +47,7 @@
       width: 100%;
 
       h4 {
-        letter-spacing: 0.5px;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
       }
     }
   }

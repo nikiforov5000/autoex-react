@@ -1,46 +1,65 @@
 @use "../../colors" as *;
 
 .item {
+  flex: 1 1 0;
+  position: relative;
   cursor: pointer;
   background: none;
   border: none;
-  padding: 0;
+  padding: 14px 0 16px;
   font: inherit;
-  text-align: inherit;
-  margin-top: 14px;
-  margin-right: 10px;
 
   p {
-    color: $color-gray-4;
-    transition: color 0.2s;
+    color: $color-text-muted;
+    font-size: 15px;
+    line-height: 1.35;
+    transition: color $transition;
+  }
 
-    &:hover {
-      color: white;
+  // Active underline grows from the left.
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: $color-orange;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s $ease;
+  }
+
+  &:hover p,
+  &:focus-visible p {
+    color: $color-text;
+  }
+
+  &[aria-pressed="true"] {
+    p {
+      color: $color-text;
+    }
+
+    &::after {
+      transform: scaleX(1);
     }
   }
-
-  &:last-child {
-    margin-right: 0;
-  }
 }
-
 
 @media (max-width: $section-width) {
   .item {
-    margin-top: vw(14);
-    margin-right: vw(10);
+    padding: vw(14) 0 vw(16);
+
+    p {
+      font-size: vw(15);
+    }
   }
 }
+
 @media (max-width: $mobile-width) {
   .item {
     flex: 0 0 auto;
-    margin: 0;
-    padding-bottom: 6px;
-    border-bottom: 2px solid transparent;
-
-    &[aria-pressed="true"] {
-      border-bottom-color: $color-orange;
-    }
+    padding: 12px 0 14px;
 
     p {
       width: auto;

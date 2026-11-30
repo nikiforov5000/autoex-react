@@ -1,33 +1,30 @@
 @use "../../colors" as *;
-.section {
-  &.section-contact {
-    width: 1280px;
-    display: flex;
-    flex-flow: row;
+
+.section.section-contact {
+  width: $section-width;
+  align-items: stretch;
+
+  .wrapper {
+    width: 100%;
+    align-items: stretch;
   }
 }
 
 @media (max-width: $section-width) {
-  .section {
-    &.section-contact {
-      width: 100vw;
-    }
+  .section.section-contact {
+    width: 100%;
   }
 }
 
 @media (max-width: $mobile-width) {
-  .section {
-    &.section-contact {
-      width: 100%;
+  .section.section-contact {
+    .wrapper {
+      flex-flow: column;
 
-      .wrapper {
-        flex-flow: column;
+      // In a column container flex-basis means height, so size the halves by content.
+      .col.col-6 {
+        flex: none;
         width: 100%;
-
-        .col.col-6 {
-          flex: 0 0 100%;
-          width: 100%;
-        }
       }
     }
   }

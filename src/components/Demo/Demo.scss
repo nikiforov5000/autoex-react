@@ -1,26 +1,23 @@
 @use "../../colors" as *;
 
-.section {
-  &.section-demo {
+.section.section-demo {
+  overflow: hidden;
+  max-width: 100vw;
+  background-color: $color-bg;
+
+  .iframe-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
-    max-width: 100vw;
+    background-color: $color-surface;
 
-    .iframe-container {
-      position: relative;
-      width: 100%; /* take full width of parent */
-      padding-bottom: 56.25%; /* 16:9 aspect ratio (1080/1920 = 0.5625) */
-      height: 0; /* height handled by padding */
-      overflow: hidden;
-      max-width: 100vw;
-
-      iframe {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%; /* scale to container width */
-        height: 100%;
-        max-width: 100vw;
-      }
+    iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
   }
 }

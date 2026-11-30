@@ -1,40 +1,40 @@
 @use "../../colors" as *;
 
 .carousel-controls-container {
-  max-width: 100%;
-  margin-top: 6px;
+  margin-top: 12px;
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
 
   .indicators {
-    width: 100%;
+    flex: 1;
     display: flex;
-    flex-flow: row;
-    justify-content: space-between;
     align-items: center;
+    gap: 8px;
 
     .indicator {
+      flex: 1;
       cursor: pointer;
       background: none;
       border: none;
+      padding: 10px 0;
       font: inherit;
-      margin-right: 10px;
-      width: 100%;
-      padding: 12px 0;
 
       .line {
         display: block;
-        border-top: 3px solid $color-gray-2;
+        height: 2px;
+        border-radius: 1px;
+        background-color: $color-line;
+        transition: background-color $transition;
       }
 
-      &:last-child {
-        margin-right: 0;
+      &:hover .line,
+      &:focus-visible .line {
+        background-color: $color-line-strong;
       }
 
-      &.active {
-        .line {
-          border-top: 1px solid white;
-        }
+      &.active .line {
+        background-color: $color-text;
       }
     }
   }
@@ -42,42 +42,29 @@
 
 @media (max-width: $section-width) {
   .carousel-controls-container {
-    margin-top: vw(6);
+    margin-top: vw(12);
+    gap: vw(24);
 
     .indicators {
+      gap: vw(8);
 
       .indicator {
-        cursor: pointer;
-        margin-right: vw(10);
-        padding: vw(12) 0;
-
-        .line {
-          border-top: vw(3) solid $color-gray-2;
-        }
-
-        &.active {
-          .line {
-            border-top: vw(1) solid white;
-          }
-        }
+        padding: vw(10) 0;
       }
     }
   }
 }
+
 @media (max-width: $mobile-width) {
   .carousel-controls-container {
     margin-top: 8px;
+    gap: 16px;
 
-    .indicators .indicator {
-      margin-right: 8px;
-      padding: 12px 0;
+    .indicators {
+      gap: 8px;
 
-      .line {
-        border-top-width: 2px;
-      }
-
-      &.active .line {
-        border-top-width: 1px;
+      .indicator {
+        padding: 12px 0;
       }
     }
   }

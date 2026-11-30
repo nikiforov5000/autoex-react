@@ -22,7 +22,7 @@ const Services = () => {
             />
           ))}
         </div>
-        <ServiceDetails service={selectedService} />
+        <ServiceDetails key={selectedService.id} service={selectedService} />
       </div>
     </section>
   );

@@ -1,92 +1,90 @@
 @use "../../colors" as *;
 
 .contact-form {
-  background-color: $color-gray-2;
-  height: 100%;
+  background-color: $color-surface-2;
   width: 100%;
+  height: 100%;
 
   .wrapper {
-    padding: 52px $section-padding 52px 50px;
+    padding: 64px $section-padding 64px 56px;
 
     form {
       display: flex;
       flex-flow: column;
+      gap: 14px;
       width: 100%;
+      max-width: 475px;
 
       input,
       textarea {
-        height: 35px;
-        margin-bottom: 24px;
-        border: none;
-        font-size: 18px;
-        padding-left: 13px;
+        width: 100%;
+        height: 46px;
+        padding: 0 14px;
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid $color-line;
+        border-radius: $radius;
+        color: $color-text;
         font-family: $font-family-normal;
-        max-width: 475px;
+        font-size: 16px;
+        font-weight: 400;
+        transition: border-color $transition, background-color $transition;
+
+        &::placeholder {
+          color: $color-text-muted;
+        }
+
+        &:hover {
+          border-color: $color-line-strong;
+        }
+
+        &:focus {
+          outline: none;
+          border-color: $color-orange;
+          background-color: rgba(255, 255, 255, 0.07);
+        }
 
         &.text {
-          height: 85px;
-          max-height: 200px;
-          min-height: 35px;
-          min-width: 475px;
-          position: relative;
-
-          &::placeholder {
-            position: absolute;
-            top: 2px;
-          }
+          height: 120px;
+          min-height: 46px;
+          padding: 12px 14px;
+          line-height: 1.5;
+          resize: vertical;
         }
       }
 
       .button {
-        height: 36px;
-        margin: 0 0 24px 0;
+        align-self: flex-start;
+        margin-top: 6px;
+        height: 46px;
+        padding: 0 32px;
         background-color: $color-orange;
-        font-weight: 200;
-        color: white;
-        width: 151px;
-        padding: 10px 10px;
-      }
-    }
-  }
-}
+        border: none;
+        border-radius: $radius;
+        color: #fff;
+        font-family: $font-family-normal;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        transition: background-color $transition, transform $transition, opacity $transition;
 
-@media (max-width: $section-width) {
-  .contact-form {
-  
-    .wrapper {
-      padding: vw(52) vw(100) vw(52) vw(50);
-  
-      form {
-
-        input,
-        textarea {
-          height: vw(35);
-          margin-bottom: vw(24);
-          font-size: vw(18);
-          padding-left: vw(13);
-          max-width: vw(475);
-  
-          &.text {
-            height: vw(85);
-            max-height: vw(200);
-            min-height: vw(35);
-            min-width: vw(475);
-  
-            &::placeholder {
-              top: vw(2);
-            }
-          }
+        &:hover,
+        &:focus-visible {
+          background-color: $color-orange-hover;
         }
-  
-        .button {
-          width: vw(151);
-          padding: 0 vw(10);
+
+        &:active {
+          transform: translateY(1px);
+        }
+
+        &:disabled {
+          opacity: 0.6;
+          cursor: progress;
         }
       }
     }
   }
 }
-  
 
 // Honeypot field: moved off-screen rather than display:none so bots still fill it.
 .contact-form .hp-field {
@@ -98,41 +96,66 @@
   pointer-events: none;
 }
 
+@media (max-width: $section-width) {
+  .contact-form .wrapper {
+    padding: vw(64) vw(100) vw(64) vw(56);
+
+    form {
+      gap: vw(14);
+      max-width: vw(475);
+
+      input,
+      textarea {
+        height: vw(46);
+        padding: 0 vw(14);
+        font-size: vw(16);
+
+        &.text {
+          height: vw(120);
+          min-height: vw(46);
+          padding: vw(12) vw(14);
+        }
+      }
+
+      .button {
+        height: vw(46);
+        padding: 0 vw(32);
+        font-size: vw(16);
+      }
+    }
+  }
+}
+
 @media (max-width: $mobile-width) {
   .contact-form {
-    .wrapper {
-      padding: 32px 20px;
+    height: auto;
+  }
 
-      form {
-        input,
-        textarea {
-          width: 100%;
-          max-width: 100%;
-          min-width: 0;
-          height: 44px;
-          margin-bottom: 16px;
-          padding-left: 12px;
-          font-size: 16px; // 16px stops iOS from zooming into the field
+  .contact-form .wrapper {
+    padding: 36px 20px;
 
-          &.text {
-            height: 120px;
-            min-width: 0;
-            max-width: 100%;
-            min-height: 44px;
-            padding-top: 10px;
+    form {
+      gap: 12px;
+      max-width: 100%;
 
-            &::placeholder {
-              top: 10px;
-            }
-          }
+      input,
+      textarea {
+        height: 46px;
+        padding: 0 14px;
+        font-size: 16px; // 16px stops iOS from zooming into the field
+
+        &.text {
+          height: 120px;
+          min-height: 46px;
+          padding: 12px 14px;
         }
+      }
 
-        .button {
-          width: 100%;
-          height: 48px;
-          padding: 0 16px;
-          font-size: 16px;
-        }
+      .button {
+        align-self: stretch;
+        height: 48px;
+        padding: 0 16px;
+        font-size: 16px;
       }
     }
   }

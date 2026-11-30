@@ -1,101 +1,102 @@
 @use "../../colors" as *;
 
-.section {
-  &.section-banner {
-    margin-top: 95px;
-    height: 502px;
-    overflow: hidden;
+@keyframes banner-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.section.section-banner {
+  margin-top: 96px;
+  height: 520px;
+  overflow: hidden;
+  position: relative;
+
+  .background-image {
+    position: absolute;
+    inset: 0;
+    background-image: url("../../../public/images/banner-bg-ball.jpg");
+    background-position: center;
+    background-size: cover;
+    animation: banner-drift 40s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  // Soft gradient so the headline stays legible and the section blends into the page.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba($color-bg, 0.5) 0%,
+      rgba($color-bg, 0.78) 60%,
+      rgba($color-bg, 0.96) 100%
+    );
+  }
+
+  .wrapper {
     position: relative;
+    z-index: 2;
+    width: 100%;
+    flex-flow: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
 
-    .background-image {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background-image: url("../../../public/images/banner-bg-ball.jpg");
-      background-position: center;
-      background-size: cover;
-      animation: scaleAnimation 20s linear infinite;
+    h1 {
+      animation: rise 0.8s $ease both;
     }
 
-    &.section-banner::after {
-      background-color: #15161ae5;
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      right: 0;
+    h3 {
+      color: rgba($color-text, 0.85);
+      animation: rise 0.8s 0.1s $ease both;
     }
 
-    @keyframes scaleAnimation {
-      0%,
-      100% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.1);
-      }
-    }
-
-    .wrapper {
-      display: flex;
-      width: 100%;
-      flex-flow: column;
-      justify-content: center;
-      align-items: center;
-      z-index: 2;
-
-      h1 {
-        margin-top: 38px;
-        margin-bottom: 18px;
-      }
-      p {
-        margin-top: 19px;
-        color: $color-orange;
-      }
+    p {
+      margin-top: 8px;
+      color: $color-orange;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      animation: rise 0.8s 0.2s $ease both;
     }
   }
 }
 
 @media (max-width: $section-width) {
-  .section {
-    &.section-banner {
-      max-width: vw(1280);
-      margin-top: vw(95);
-      height: vw(502);
+  .section.section-banner {
+    max-width: 100%;
+    margin-top: vw(96);
+    height: vw(520);
 
-      .wrapper {
-        h1 {
-          margin-top: vw(38);
-          margin-bottom: vw(18);
-        }
-        p {
-          margin-top: vw(19);
-        }
+    .wrapper {
+      gap: vw(12);
+
+      p {
+        margin-top: vw(8);
+        font-size: vw(14);
       }
     }
   }
 }
 
 @media (max-width: $mobile-width) {
-  .section {
-    &.section-banner {
-      max-width: 100%;
-      margin-top: 64px;
-      height: 320px;
+  .section.section-banner {
+    margin-top: 64px;
+    height: 340px;
 
-      .wrapper {
-        padding: 0 20px;
+    .wrapper {
+      gap: 8px;
+      padding: 0 20px;
 
-        h1 {
-          margin-top: 0;
-          margin-bottom: 12px;
-        }
-        p {
-          margin-top: 12px;
-        }
+      p {
+        margin-top: 6px;
+        font-size: 12px;
       }
     }
   }

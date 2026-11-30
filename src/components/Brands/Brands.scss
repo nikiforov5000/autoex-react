@@ -1,0 +1,176 @@
+@use "../../colors" as *;
+
+@keyframes brands-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.section.section-brands {
+  background-color: $color-surface;
+  border-top: 1px solid $color-line;
+
+  .wrapper {
+    width: 100%;
+    flex-flow: column;
+    align-items: center;
+    padding: 48px $section-padding 36px;
+    gap: 28px;
+  }
+
+  .brands-title {
+    color: $color-text-muted;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .brands-viewport {
+    width: 100%;
+    display: flex;
+    overflow: hidden;
+  }
+
+  .brands-track {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px 56px;
+    width: 100%;
+  }
+
+  // Desktop shows one static, wrapping row.
+  .brands-track-clone {
+    display: none;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    opacity: 0.55;
+    // Dark-blue logos vanish in plain greyscale on the dark surface, so lift them.
+    filter: grayscale(1) brightness(1.7) contrast(0.9);
+    transition: opacity $transition, filter $transition;
+
+    &:hover {
+      opacity: 1;
+      filter: none;
+    }
+
+    img {
+      display: block;
+      max-height: 100%;
+      max-width: 140px;
+      width: auto;
+    }
+
+    .brand-wordmark {
+      font-family: $font-family-normal;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: $color-text;
+      white-space: nowrap;
+    }
+  }
+}
+
+@media (max-width: $section-width) {
+  .section.section-brands {
+    width: 100%;
+
+    .wrapper {
+      padding: vw(48) vw(100) vw(36);
+      gap: vw(28);
+    }
+
+    .brands-track {
+      gap: vw(20) vw(56);
+    }
+
+    .brand {
+      height: vw(36);
+
+      img {
+        max-width: vw(140);
+      }
+
+      .brand-wordmark {
+        font-size: vw(20);
+      }
+    }
+  }
+}
+
+// Phones: a slow, seamless marquee instead of a wall of tiles.
+@media (max-width: $mobile-width) {
+  .section.section-brands {
+    .wrapper {
+      padding: 32px 0 24px;
+      gap: 20px;
+    }
+
+    .brands-title {
+      font-size: 12px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .brands-viewport {
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+
+      &:hover .brands-track,
+      &:active .brands-track {
+        animation-play-state: paused;
+      }
+    }
+
+    .brands-track,
+    .brands-track-clone {
+      display: flex;
+      flex-wrap: nowrap;
+      width: max-content;
+      gap: 0 40px;
+      padding-right: 40px;
+      animation: brands-marquee 28s linear infinite;
+    }
+
+    .brand {
+      height: 30px;
+      opacity: 0.7;
+
+      img {
+        max-width: 110px;
+      }
+
+      .brand-wordmark {
+        font-size: 17px;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section.section-brands {
+    .brands-track {
+      animation: none;
+      flex-wrap: wrap;
+      width: 100%;
+      justify-content: center;
+      gap: 16px 32px;
+    }
+
+    .brands-track-clone {
+      display: none;
+    }
+  }
+}

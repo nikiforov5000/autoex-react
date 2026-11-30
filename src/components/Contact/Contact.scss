@@ -3,6 +3,7 @@
 .section.section-contact {
   width: $section-width;
   align-items: stretch;
+  scroll-margin-top: 96px; // fixed navbar height
 
   .wrapper {
     width: 100%;
@@ -18,6 +19,8 @@
 
 @media (max-width: $mobile-width) {
   .section.section-contact {
+    scroll-margin-top: 64px;
+
     .wrapper {
       flex-flow: column;
 

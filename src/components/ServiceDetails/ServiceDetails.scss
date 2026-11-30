@@ -1,15 +1,24 @@
 @use "../../colors" as *;
 
+// Text column + media column. Widths add up to the 1080px content width:
+// 440 + 60 gap + 580.
+$details-text-width: 440px;
+$details-gap: 60px;
+
 .service-details {
-  margin-top: 56px;
+  margin-top: 64px;
   display: flex;
   flex-flow: row;
   justify-content: space-between;
-  gap: 48px;
+  align-items: flex-start;
+  gap: $details-gap;
+  // Matches the media height so switching services rarely shifts the page.
+  min-height: 326px;
   animation: fade-in 0.4s $ease both;
 
   .service-details-text {
-    width: 490px;
+    width: $details-text-width;
+    padding-top: 8px;
 
     h4 {
       margin-bottom: 20px;
@@ -17,17 +26,20 @@
 
     p {
       color: rgba($color-text, 0.78);
+      line-height: 1.7;
     }
   }
 }
 
 @media (max-width: $section-width) {
   .service-details {
-    margin-top: vw(56);
-    gap: vw(48);
+    margin-top: vw(64);
+    gap: vw(60);
+    min-height: vw(326);
 
     .service-details-text {
-      width: vw(490);
+      width: vw(440);
+      padding-top: vw(8);
 
       h4 {
         margin-bottom: vw(20);
@@ -39,12 +51,14 @@
 @media (max-width: $mobile-width) {
   .service-details {
     flex-flow: column;
-    margin-top: 28px;
+    margin-top: 32px;
     padding: 0 20px;
-    gap: 24px;
+    gap: 28px;
+    min-height: 0;
 
     .service-details-text {
       width: 100%;
+      padding-top: 0;
 
       h4 {
         margin-bottom: 12px;

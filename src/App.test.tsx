@@ -6,7 +6,7 @@ test("renders the main sections of the landing page", () => {
   render(<App />);
 
   expect(screen.getByRole("heading", { level: 1, name: "Autoex" })).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "info@autoex.kz" })).toHaveAttribute(
+  expect(within(screen.getByRole("banner")).getByRole("link", { name: "info@autoex.kz" })).toHaveAttribute(
     "href",
     "mailto:info@autoex.kz"
   );
@@ -19,4 +19,10 @@ test("renders the main sections of the landing page", () => {
   expect(selected).toHaveLength(1);
   expect(selected[0]).toHaveTextContent("Производство 2D и 3D графики");
   expect(screen.getByRole("button", { name: "Отправить" })).toBeInTheDocument();
+
+  const cta = screen.getByRole("link", { name: "Обсудить проект" });
+  expect(cta).toHaveAttribute("href", "#contact");
+  expect(document.getElementById("contact")).toContainElement(
+    screen.getByPlaceholderText("Ваше имя")
+  );
 });

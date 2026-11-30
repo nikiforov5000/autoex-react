@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import "./ContactForm.scss";
 import SendFormStatus from "../SendFormStatus/SendFormStatus";
+import CopyButton from "../CopyButton/CopyButton";
 
 interface FormValues {
   name: string;
@@ -73,6 +74,8 @@ const ContactForm = () => {
   };
 
   const status = statusKey ? t(`contact-form.send-status.${statusKey}`) : " ";
+  const email = t("contact.email");
+  const phone = t("contact.phoneNumber");
 
   return (
     <div className="contact-form">
@@ -139,6 +142,17 @@ const ContactForm = () => {
           </button>
           <SendFormStatus status={status} />
         </form>
+        <div className="contact-direct">
+          <p>{t("contact-form.direct")}</p>
+          <p className="contact-direct-row">
+            <CopyButton value={email} />
+            <a href={`mailto:${email}`}>{email}</a>
+          </p>
+          <p className="contact-direct-row">
+            <CopyButton value={phone} />
+            <a href={`tel:${phone.replace(/\s+/g, "")}`}>{phone}</a>
+          </p>
+        </div>
       </div>
     </div>
   );

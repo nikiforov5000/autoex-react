@@ -1,0 +1,39 @@
+@use "../../colors" as *;
+
+.copy-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid $color-line;
+  border-radius: $radius;
+  background: none;
+  color: $color-text-muted;
+  cursor: pointer;
+  transition: color $transition, border-color $transition, background-color $transition;
+
+  &:hover,
+  &:focus-visible {
+    color: $color-orange;
+    border-color: $color-orange;
+  }
+
+  &.copied {
+    color: $color-orange;
+    border-color: $color-orange;
+    background-color: rgba($color-orange, 0.12);
+  }
+
+  // Visually hidden "Copied" announcement for screen readers.
+  .copy-button-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

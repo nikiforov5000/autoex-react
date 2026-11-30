@@ -1,8 +1,6 @@
 @use "sass:math";
 @use "colors" as *;
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&display=swap");
-
 *,
 *::before,
 *::after {
@@ -64,34 +62,37 @@ body {
   // Type scale --------------------------------------------------------------
   h1,
   h2,
-  h3,
   h4 {
-    font-family: $font-family-normal;
+    font-family: $font-family-display;
     line-height: 1.15;
   }
 
   h1 {
     font-size: 56px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.03em;
   }
 
   h2 {
     font-size: 36px;
-    font-weight: 500;
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
+  // h3 stays in the body face: the banner pairs a bold Montserrat title with
+  // a light Inter subtitle.
   h3 {
+    font-family: $font-family-normal;
     font-size: 26px;
     font-weight: 300;
+    line-height: 1.15;
     letter-spacing: 0.01em;
   }
 
   h4 {
     font-size: 26px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
   p,

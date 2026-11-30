@@ -1,13 +1,13 @@
 @use "../../colors" as *;
 
 .service-carousel-container {
-  width: 490px;
+  width: 580px;
   overflow: hidden;
 }
 
 @media (max-width: $section-width) {
   .service-carousel-container {
-    width: vw(490);
+    width: vw(580);
   }
 }
 

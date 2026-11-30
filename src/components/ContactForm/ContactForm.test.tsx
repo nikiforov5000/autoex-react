@@ -35,6 +35,18 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+test("offers a direct email and phone link under the form", () => {
+  renderForm();
+  expect(screen.getByRole("link", { name: "info@autoex.kz" })).toHaveAttribute(
+    "href",
+    "mailto:info@autoex.kz"
+  );
+  expect(screen.getByRole("link", { name: "+7 747 878 7352" })).toHaveAttribute(
+    "href",
+    "tel:+77478787352"
+  );
+});
+
 test("sends all four fields including phone and clears the form on success", async () => {
   const fetchMock = mockFetch(200, "success");
   renderForm();

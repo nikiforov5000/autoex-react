@@ -6,6 +6,8 @@
   height: 100%;
 
   .wrapper {
+    flex-flow: column;
+    align-items: flex-start;
     padding: 64px $section-padding 64px 56px;
 
     form {
@@ -86,6 +88,36 @@
   }
 }
 
+// "Or write to us directly" line under the form.
+.contact-form .contact-direct {
+  margin-top: 28px;
+  max-width: 475px;
+  color: $color-text-muted;
+  font-size: 14px;
+  line-height: 1.6;
+
+  a {
+    color: $color-text;
+    text-decoration: none;
+    border-bottom: 1px solid $color-line-strong;
+    transition: color $transition, border-color $transition;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-orange;
+      border-color: $color-orange;
+    }
+  }
+
+  .contact-direct-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+}
+
 // Honeypot field: moved off-screen rather than display:none so bots still fill it.
 .contact-form .hp-field {
   position: absolute;
@@ -123,6 +155,12 @@
         font-size: vw(16);
       }
     }
+
+    .contact-direct {
+      margin-top: vw(28);
+      max-width: vw(475);
+      font-size: vw(14);
+    }
   }
 }
 
@@ -157,6 +195,12 @@
         padding: 0 16px;
         font-size: 16px;
       }
+    }
+
+    .contact-direct {
+      margin-top: 24px;
+      max-width: 100%;
+      font-size: 14px;
     }
   }
 }

@@ -18,12 +18,21 @@
   "banner": {
     "title": "Autoex",
     "subline1": "Production Studio",
-    "subline2": "since 2010"
+    "subline2": "since 2010",
+    "cta": "Discuss a project"
+  },
+  "stats": {
+    "label": "Autoex in numbers",
+    "years": "years in business",
+    "projects": "projects a year",
+    "countries": "countries",
+    "deadlines": "missed deadlines",
+    "archive": "years keeping your masters"
   },
   "contact": {
     "title": "Contact us",
     "phone": "Phone:",
-    "phoneNumber": "+7 747 495 9462",
+    "phoneNumber": "+7 747 878 7352",
     "email": "info@autoex.kz",
     "text": "Let's create advertising people remember!"
   },
@@ -47,7 +56,10 @@
       "invalid": "Please check the fields and try again.",
       "fail": "Connection error."
     },
-    "send-button": "Send"
+    "send-button": "Send",
+    "direct": "Or reach us directly:",
+    "copy": "Copy",
+    "copied": "Copied"
   },
   "services": {
     "graphics": {
@@ -73,7 +85,11 @@
     "audio": {
       "title": "Audio commercial production",
       "description": "We offer a wide choice of voice artists in different languages: Russian, Kazakh, Azerbaijani, Uzbek, Mongolian and Georgian. We also have children's voices and singers for commercials with vocals. We compose original music or license tracks from stock libraries."
-    }
+    },
+    "more": "Show more services"
+  },
+  "brands": {
+    "title": "Brands we have worked with"
   },
   "carousel": {
     "prev": "Previous image",

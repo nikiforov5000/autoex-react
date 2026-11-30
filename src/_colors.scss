@@ -36,8 +36,11 @@ $color-gray-4: $color-text-muted;
 $color-gray-5: $color-surface-light;
 $color-white: $color-text;
 
-// Type
-$font-family-normal: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+// Type: Inter for everything that is read, Montserrat for what is glanced at
+// (the main heading, section titles, the big figures). Both are self-hosted
+// through @fontsource-variable and imported in src/index.tsx.
+$font-family-normal: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-display: "Montserrat Variable", "Montserrat", $font-family-normal;
 
 // Shape and motion
 $radius: 4px;

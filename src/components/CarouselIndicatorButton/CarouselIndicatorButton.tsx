@@ -18,7 +18,7 @@ const CarouselIndicatorButton = ({
       aria-label={label}
       onClick={onClick}
     >
-      <img src={`/images/arrow-${direction}.png`} alt="" width="131" height="155" />
+      <img src={`/images/ui/arrow-${direction}.png`} alt="" width="131" height="155" />
     </button>
   );
 };

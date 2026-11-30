@@ -2,52 +2,25 @@
 
 .carousel {
   width: 100%;
-  height: 290px;
   display: flex;
   flex-flow: row;
   transition: transform 0.55s $ease;
 
+  // Every slide is a 16:9 box the width of the carousel; the media fills it.
   .image-container {
     position: relative;
     min-width: 100%;
-    height: 100%;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: $radius;
     background-color: $color-surface-2;
 
     img {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
+      display: block;
+      width: 100%;
       height: 100%;
-      width: auto;
+      object-fit: cover;
       object-position: center;
-    }
-  }
-}
-
-@media (max-width: $section-width) {
-  .carousel {
-    height: vw(290);
-  }
-}
-
-@media (max-width: $mobile-width) {
-  .carousel {
-    height: auto;
-
-    .image-container {
-      height: auto;
-      aspect-ratio: 16 / 9;
-
-      img {
-        position: static;
-        transform: none;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
     }
   }
 }

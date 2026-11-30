@@ -10,7 +10,7 @@ const Navbar = () => {
         <div className="logo-container">
           <a href="/" aria-label="Autoex">
             <img
-              src="/images/logo-autoex-old.png"
+              src="/images/logo/autoex.png"
               alt="Autoex"
               className="logo"
               width="208"

@@ -64,3 +64,21 @@
     }
   }
 }
+@media (max-width: $mobile-width) {
+  .carousel-controls-container {
+    margin-top: 8px;
+
+    .indicators .indicator {
+      margin-right: 8px;
+      padding: 12px 0;
+
+      .line {
+        border-top-width: 2px;
+      }
+
+      &.active .line {
+        border-top-width: 1px;
+      }
+    }
+  }
+}

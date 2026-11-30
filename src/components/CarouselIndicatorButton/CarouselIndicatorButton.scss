@@ -7,9 +7,13 @@
   padding: 0;
   height: 19px;
   margin-left: 30px;
+  display: flex;
+  align-items: center;
+
   img {
-    max-height: 100%;
-    max-width: 100%;
+    display: block;
+    height: 100%;
+    width: auto;
   }
 }
 
@@ -17,5 +21,12 @@
   .carousel-button {
     height: vw(19);
     margin-left: vw(30);
+  }
+}
+
+@media (max-width: $mobile-width) {
+  .carousel-button {
+    height: 18px;
+    margin-left: 20px;
   }
 }

@@ -32,3 +32,30 @@
     }
   }
 }
+
+@media (max-width: $mobile-width) {
+  .section {
+    &.section-services {
+      width: 100%;
+      height: auto;
+
+      .wrapper {
+        padding: 8px 0 32px;
+
+        // Service tabs become a horizontally scrollable row.
+        .item-list {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          gap: 20px;
+          padding: 12px 20px 4px;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+
+          &::-webkit-scrollbar {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+}

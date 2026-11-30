@@ -33,3 +33,22 @@
     }
   }
 }
+
+@media (max-width: $mobile-width) {
+  .carousel {
+    height: auto;
+
+    .image-container {
+      height: auto;
+      aspect-ratio: 16 / 9;
+
+      img {
+        position: static;
+        transform: none;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+}

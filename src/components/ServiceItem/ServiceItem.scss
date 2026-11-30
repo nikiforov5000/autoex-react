@@ -31,3 +31,21 @@
     margin-right: vw(10);
   }
 }
+@media (max-width: $mobile-width) {
+  .item {
+    flex: 0 0 auto;
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 2px solid transparent;
+
+    &[aria-pressed="true"] {
+      border-bottom-color: $color-orange;
+    }
+
+    p {
+      width: auto;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+  }
+}

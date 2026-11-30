@@ -14,3 +14,21 @@
     }
   }
 }
+
+@media (max-width: $mobile-width) {
+  .section {
+    &.section-contact {
+      width: 100%;
+
+      .wrapper {
+        flex-flow: column;
+        width: 100%;
+
+        .col.col-6 {
+          flex: 0 0 100%;
+          width: 100%;
+        }
+      }
+    }
+  }
+}

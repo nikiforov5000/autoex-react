@@ -44,6 +44,11 @@ src/
 
 Styles are compiled by Vite from the `.scss` files. Do not commit compiled CSS.
 
+Layout breakpoints (`src/_colors.scss`): the design is 1280px wide. Between
+1280px and 768px every size scales with the viewport through the `vw()` helper.
+At 768px and below (`$mobile-width`) each component switches to a stacked
+mobile layout with fixed sizes; those rules sit at the end of each `.scss` file.
+
 ## Languages
 
 Russian is the reference locale. English (`en`) and Kazakh (`kk`, shown as KZ)

@@ -31,28 +31,30 @@ const Carousel = ({ images, title }: CarouselProps) => {
           <CarouselItem key={image} src={image} alt={slideLabel(index)} />
         ))}
       </div>
-      <div className="carousel-controls-container">
-        <div className="indicators" role="tablist">
-          {images.map((image, index) => (
-            <CarouselIndicator
-              key={image}
-              isActive={index === currentIndex}
-              label={slideLabel(index)}
-              onClick={() => setCurrentIndex(index)}
-            />
-          ))}
+      {total > 1 && (
+        <div className="carousel-controls-container">
+          <div className="indicators" role="tablist">
+            {images.map((image, index) => (
+              <CarouselIndicator
+                key={image}
+                isActive={index === currentIndex}
+                label={slideLabel(index)}
+                onClick={() => setCurrentIndex(index)}
+              />
+            ))}
+          </div>
+          <CarouselIndicatorButton
+            direction="prev"
+            label={t("carousel.prev")}
+            onClick={prevImage}
+          />
+          <CarouselIndicatorButton
+            direction="next"
+            label={t("carousel.next")}
+            onClick={nextImage}
+          />
         </div>
-        <CarouselIndicatorButton
-          direction="prev"
-          label={t("carousel.prev")}
-          onClick={prevImage}
-        />
-        <CarouselIndicatorButton
-          direction="next"
-          label={t("carousel.next")}
-          onClick={nextImage}
-        />
-      </div>
+      )}
     </div>
   );
 };

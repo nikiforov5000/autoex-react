@@ -1,11 +1,5 @@
 @use "../../colors" as *;
 
-// YouTube draws its title bar at the top and its logo / "Watch on YouTube"
-// link at the bottom of the player, and no embed parameter removes them.
-// The iframe is therefore taller than its box by this much on each side, so
-// that chrome sits in the part that is clipped away.
-$youtube-chrome: 90px;
-
 .video-background {
   position: absolute;
   inset: 0;
@@ -13,13 +7,17 @@ $youtube-chrome: 90px;
   container-type: size;
   background-color: $color-surface;
 
-  // 16:9 "cover" of the box grown by the chrome margin, centred.
+  // The iframe is always the full 16:9 frame for the box's width, centred.
+  // Its size depends on the width alone, so a box that changes height only
+  // reveals or clips more of the same frame; the video itself never resizes.
+  // In a box shorter than 16:9 the top and bottom are clipped, which is also
+  // where YouTube draws its title bar and logo.
   iframe {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: max(100cqw, calc((100cqh + #{$youtube-chrome * 2}) * 16 / 9));
-    height: max(calc(100cqh + #{$youtube-chrome * 2}), calc(100cqw * 9 / 16));
+    width: 100cqw;
+    height: calc(100cqw * 9 / 16);
     transform: translate(-50%, -50%);
     border: 0;
     pointer-events: none;

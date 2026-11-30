@@ -24,10 +24,11 @@ interface VideoBackgroundProps {
 }
 
 /**
- * Fills its positioned parent with the showreel, cover-style. The iframe is
- * oversized so the video covers the box and YouTube's title bar and logo land
- * outside the visible area; a shield on top swallows hover and clicks so the
- * player never shows its overlays.
+ * Fills its positioned parent with the showreel. The iframe is the full 16:9
+ * frame for the parent's width, centred, so a shorter parent clips the top and
+ * bottom (where YouTube's title bar and logo sit) and a parent that changes
+ * height reveals more of the same frame without resizing the video. A shield
+ * on top swallows hover and clicks so the player never shows its overlays.
  */
 const VideoBackground = ({ eager = false }: VideoBackgroundProps) => (
   <div className="video-background" aria-hidden="true">

@@ -35,23 +35,22 @@ $motion: 0.7s $ease;
   position: relative;
   transition: height $motion;
 
-  // Darkening that runs from the text at the left to the reel at the right,
-  // plus a blend into the page at the bottom edge.
+  // Light darkening behind the text at the left and the play button at the
+  // right, symmetric, with the reel clearest in the middle.
   &::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background:
-      linear-gradient(180deg, rgba($color-bg, 0) 70%, rgba($color-bg, 0.9) 100%),
-      linear-gradient(
-        90deg,
-        rgba($color-bg, 0.94) 0%,
-        rgba($color-bg, 0.86) 30%,
-        rgba($color-bg, 0.55) 60%,
-        rgba($color-bg, 0.25) 100%
-      );
+    background: linear-gradient(
+      90deg,
+      rgba($color-bg, 0.47) 0%,
+      rgba($color-bg, 0.43) 25%,
+      rgba($color-bg, 0.25) 50%,
+      rgba($color-bg, 0.43) 75%,
+      rgba($color-bg, 0.47) 100%
+    );
     transition: opacity 0.6s $ease;
   }
 
@@ -247,13 +246,6 @@ $motion: 0.7s $ease;
 
     .banner-play-label {
       font-size: 11px;
-    }
-
-    // Show the whole frame: no oversize, so nothing of the video is cropped.
-    // (YouTube's title bar only appears on hover, which the shield blocks.)
-    .video-background iframe {
-      width: 100cqw;
-      height: 100cqh;
     }
   }
 }

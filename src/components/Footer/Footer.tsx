@@ -6,7 +6,9 @@ const Footer = () => {
   return (
     <footer className="section section-footer">
       <div className="wrapper">
-        <p>&copy;{` ${new Date().getFullYear()} ${t("footer.legal")}`}</p>
+        <p>
+          &copy; {new Date().getFullYear()} Autoex, {t("footer.location")}. {t("footer.legal")}
+        </p>
       </div>
     </footer>
   );

@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Autoex | Video and audio production",
-    "description": "Autoex is a production studio founded in 2010: 2D/3D graphics, corporate films and audio commercials, and video adaptation for the markets of Kazakhstan and the CIS."
+    "title": "Autoex — video production studio in Almaty: commercials, 2D/3D graphics, video adaptation",
+    "description": "Autoex production studio, Almaty, since 2010: commercials and promo videos, 2D/3D graphics, corporate films and audio spots, video adaptation for Kazakhstan and the CIS. 100+ projects a year."
   },
   "language": {
     "label": "Language"
   },
   "about": {
-    "title": "AUTOEX Production Studio",
+    "title": "AUTOEX Production Studio, Almaty",
     "lead": "Advertising content that grabs attention and delivers results.",
     "points": {
       "experience": "Since 2010 we have helped brands stand out, adapting video and audio to any brief.",
@@ -39,6 +39,7 @@
     "text": "Let's create advertising people remember!"
   },
   "footer": {
+    "location": "Almaty, Kazakhstan",
     "legal": "All rights reserved."
   },
   "navbar": {

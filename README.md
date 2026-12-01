@@ -14,7 +14,8 @@ one PHP endpoint for the contact form.
 | Command           | What it does                                              |
 | ----------------- | --------------------------------------------------------- |
 | `npm start`       | Dev server on <http://localhost:3000> with hot reload      |
-| `npm run build`   | Type-checks, then builds for production into `build/`     |
+| `npm run build`   | Type-checks, builds into `build/`, then pre-renders pages  |
+| `npm run prerender` | Pre-render step alone (needs a prior `vite build`)      |
 | `npm run typecheck` | `tsc --noEmit` only                                     |
 | `npm run preview` | Serves `build/` locally to check the production bundle    |
 | `npm test`        | Runs the Vitest suite once                                |
@@ -28,7 +29,8 @@ site or any PHP-enabled host.
 ## Project layout
 
 ```
-index.html                 Vite entry page (meta tags, favicon, manifest)
+index.html                 Vite template; head tags and markup are filled per language
+scripts/prerender.mjs      Renders build/{,en/,kk/}index.html and sitemap.xml after vite build
 assets/                    Design sources that are not deployed (brand logo grid)
 scripts/cut-brand-logos.py Cuts assets/brand-logo-grid.png into public/images/brands/
 public/                    Copied verbatim into build/
@@ -40,7 +42,8 @@ public/                    Copied verbatim into build/
     services/              Service previews (WebP)
     ui/                    Carousel arrows
 src/
-  index.tsx, App.tsx       Bootstrap and i18n provider
+  index.tsx, App.tsx       Bootstrap (hydrates the pre-rendered page) and i18n provider
+  entry-server.tsx         Server-side render used by scripts/prerender.mjs
   Layout.tsx               Page sections in order
   components/<Name>/       One folder per component: <Name>.tsx + <Name>.scss
   data/services.ts         Service ids and their media (source of the ServiceId type)
@@ -88,13 +91,33 @@ must contain exactly the same keys: the TypeScript `satisfies` check in
 `i18n.config.ts` and `src/locales/locales.test.ts` both fail when a key is
 missing or an interpolation placeholder differs.
 
-The language is detected from the visitor's saved choice (`localStorage`, key
-`autoex-lang`), then from the browser language, and falls back to Russian. The
-RU / EN / KZ switch in the navbar changes the page, `<html lang>`, the title
-and the meta description.
+Each language is its own URL, so search engines index all three versions:
+Russian at `/`, English at `/en/`, Kazakh at `/kk/`. The RU / EN / KZ switch in
+the navbar changes the URL (without a reload), the page, `<html lang>`, the
+title, the description and the canonical link, and remembers the choice in
+`localStorage` (key `autoex-lang`). A returning visitor who opens `/` is moved
+to the remembered language. The browser language is not used: crawlers run an
+English browser and would otherwise index the English page as the main one.
 
 Translation keys are typed: `t("banner.title")` compiles, a misspelled key does
 not. Adding text means adding it to all three `translation.json` files first.
+
+## Search engines (SEO)
+
+`npm run build` ends with `scripts/prerender.mjs`, which renders the React app
+once per language (through `vite build --ssr src/entry-server.tsx`) and writes
+`build/index.html`, `build/en/index.html` and `build/kk/index.html` with the
+full markup already inside `#root`, so crawlers see the text without running
+JavaScript. Each page gets its own `<title>`, meta description and Open Graph
+tags (from `meta.*` in the locale), a canonical link, `hreflang` links to the
+other two languages, and a schema.org `ProfessionalService` block with the
+phone, email, city, founding year and the six services. The script also writes
+`build/sitemap.xml`, which `public/robots.txt` points to.
+
+Keywords live in the locale files: `meta.title` and `meta.description` name the
+city and the services, `about.title` and `footer.location` keep "Алматы" in the
+visible text. After a deploy, check the pages in Google Search Console
+(URL inspection on `/`, `/en/`, `/kk/`) and resubmit the sitemap.
 
 ## Contact form endpoint
 
@@ -123,7 +146,8 @@ return [
 
 1. `npm ci && npm run build`
 2. Upload the contents of `build/` to the domain's document root in Plesk
-   (usually `httpdocs/`), replacing the previous files.
+   (usually `httpdocs/`), replacing the previous files. This includes the
+   `en/` and `kk/` folders and `sitemap.xml`.
 3. PHP must be enabled for the domain so `/api/sendmail.php` executes.
    `build/api/sendmail.php` is copied from `public/api/` automatically.
 4. Open the site and send a test message through the form.

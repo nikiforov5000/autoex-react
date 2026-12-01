@@ -1,6 +1,7 @@
 import "./Navbar.scss";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
+import { currentLanguage, languagePath } from "../../config/i18n.config";
 
 const Navbar = () => {
   const { t } = useTranslation();
@@ -8,7 +9,7 @@ const Navbar = () => {
     <header className="section section-navbar">
       <div className="navbar-container">
         <div className="logo-container">
-          <a href="/" aria-label="Autoex">
+          <a href={languagePath(currentLanguage())} aria-label="Autoex">
             <img
               src="/images/logo/autoex.png"
               alt="Autoex"

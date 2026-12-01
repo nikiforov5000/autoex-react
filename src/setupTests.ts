@@ -3,9 +3,10 @@ import "@testing-library/jest-dom/vitest";
 import { beforeEach } from "vitest";
 import { i18n } from "./config/i18n.config";
 
-// jsdom reports navigator.language as "en-US"; tests are written against the
-// Russian texts, so pin the language and forget any stored choice between tests.
+// Tests are written against the Russian texts: start every test on the
+// Russian page ("/") with no remembered language choice.
 beforeEach(async () => {
   localStorage.clear();
+  window.history.replaceState(null, "", "/");
   await i18n.changeLanguage("ru");
 });

@@ -6,6 +6,7 @@
 
 # production build (deployed to Plesk, never committed)
 /build
+/build-ssr
 /dist
 
 # local overrides for the mail endpoint
